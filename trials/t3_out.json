@@ -1,0 +1,26 @@
+[
+ {
+  "scene": "promo",
+  "slides": 10,
+  "expect": 10,
+  "notes": 10,
+  "editable_text_boxes": 56,
+  "bytes": 56734
+ },
+ {
+  "scene": "review",
+  "slides": 10,
+  "expect": 10,
+  "notes": 10,
+  "editable_text_boxes": 56,
+  "bytes": 56335
+ },
+ {
+  "scene": "kickoff",
+  "slides": 10,
+  "expect": 10,
+  "notes": 10,
+  "editable_text_boxes": 56,
+  "bytes": 56625
+ }
+]

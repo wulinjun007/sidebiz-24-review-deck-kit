@@ -1,0 +1,32 @@
+[
+ {
+  "scene": "promo",
+  "bytes": 125954,
+  "slides": 10,
+  "notes": 10,
+  "expectSlides": 10,
+  "pass": true,
+  "slide4HasRed": true,
+  "slide4HasText": true
+ },
+ {
+  "scene": "review",
+  "bytes": 126136,
+  "slides": 10,
+  "notes": 10,
+  "expectSlides": 10,
+  "pass": true,
+  "slide4HasRed": true,
+  "slide4HasText": true
+ },
+ {
+  "scene": "kickoff",
+  "bytes": 126392,
+  "slides": 10,
+  "notes": 10,
+  "expectSlides": 10,
+  "pass": true,
+  "slide4HasRed": true,
+  "slide4HasText": true
+ }
+]

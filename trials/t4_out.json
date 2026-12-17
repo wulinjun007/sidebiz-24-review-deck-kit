@@ -1,0 +1,29 @@
+{
+ "html": {
+  "bytes": 115937,
+  "notes_divs": 22,
+  "has_tip": true
+ },
+ "pptx": [
+  {
+   "file": "promo.pptx",
+   "bytes": 1035478,
+   "slides": 11,
+   "media": 12,
+   "notes": 11,
+   "text_chars": 0,
+   "kangxi_radicals": 0,
+   "sample": ""
+  },
+  {
+   "file": "promo-editable.pptx",
+   "bytes": 34145,
+   "slides": 11,
+   "media": 0,
+   "notes": 0,
+   "text_chars": 644,
+   "kangxi_radicals": 36,
+   "sample": "晋升答辩｜⽰例：林同学评审委员会：直属上级、跨部门评委、HR1开场：⼀句话结论申"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+[
+ {
+  "full": "jxnblk/mdx-deck",
+  "sha": "a4779fc0555e26bc241afd8176661d41fd6981ac",
+  "commitDate": "2021-08-03T19:58:29Z",
+  "license": "MIT（LICENSE.md）",
+  "stars": null,
+  "method": "git clone --depth 1 --filter=blob:none + raw LICENSE"
+ },
+ {
+  "full": "Stuk/jszip",
+  "sha": "609d95f4098a11507160cd101e0b181cfad6a582",
+  "commitDate": "2026-09-09T19:13:04+02:00",
+  "license": "MIT 或 GPLv3 双许可（LICENSE.markdown）",
+  "stars": null,
+  "method": "同上"
+ },
+ {
+  "full": "dequelabs/axe-core",
+  "sha": "2c38c3e16dc302b228424e60f42b3e8fa34c43ce",
+  "commitDate": "2026-12-15T07:45:27-07:00",
+  "license": "MPL-2.0",
+  "stars": null,
+  "method": "同上"
+ },
+ {
+  "full": "microsoft/playwright",
+  "sha": "d4b2d94168e1ccf49a2e1105cef3f2fec7f342a0",
+  "commitDate": "2026-12-16T17:43:57-08:00",
+  "license": "Apache-2.0",
+  "stars": null,
+  "method": "同上"
+ },
+ {
+  "full": "LibreOffice/core",
+  "sha": "a15d10e84f789df259e5ce5cae10dfa00ba09839",
+  "commitDate": "2026-12-16T22:53:47+01:00",
+  "license": "COPYING 为 GPLv3 文本；项目整体许可以官网为准（待核验）",
+  "stars": null,
+  "method": "同上"
+ }
+]

@@ -1,0 +1,1 @@
+{"name":"d24-trials","private":true,"type":"module","dependencies":{"@axe-core/playwright":"^4.14.1","@marp-team/marp-cli":"^4.5.1","jszip":"^3.10.2","playwright":"^1.66.0","pptxgenjs":"^4.0.1"}}

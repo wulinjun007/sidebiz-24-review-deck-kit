@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" role="img" aria-label="生成器的三条分支：正常、超时、人工退回">
+<rect width="900" height="420" fill="#F4EFE3"/><rect x="4" y="4" width="892" height="412" fill="none" stroke="#111" stroke-width="6"/>
+<rect x="30" y="170" width="150" height="80" fill="#111"/><text x="105" y="205" fill="#F4EFE3" font-size="17" text-anchor="middle" font-weight="900">填要点</text><text x="105" y="230" fill="#F4EFE3" font-size="13" text-anchor="middle">自动存本机</text>
+<rect x="220" y="170" width="150" height="80" fill="#fff" stroke="#111" stroke-width="4"/><text x="295" y="205" font-size="17" text-anchor="middle" font-weight="900">生成页序</text><text x="295" y="230" font-size="13" text-anchor="middle">+ 说过头 / 证据检查</text>
+<path d="M180 210 H220 M370 210 H410" stroke="#111" stroke-width="5"/>
+<path d="M410 210 V70 H460 M410 210 H460 M410 210 V350 H460" stroke="#111" stroke-width="5" fill="none"/>
+<rect x="460" y="40" width="410" height="80" fill="#1D4E9E"/><text x="480" y="72" fill="#fff" font-size="18" font-weight="900">正常</text><text x="480" y="100" fill="#fff" font-size="14">必须改 = 0 → 导出 .pptx 和 Markdown，讲述提示在备注里</text>
+<rect x="460" y="170" width="410" height="80" fill="#F2B705"/><text x="480" y="202" font-size="18" font-weight="900">超时（8 秒）/ 导出库没加载</text><text x="480" y="230" font-size="14">提示改用 Markdown；内容已存在本机，刷新不丢</text>
+<rect x="460" y="300" width="410" height="80" fill="#D7261E"/><text x="480" y="332" fill="#fff" font-size="18" font-weight="900">人工退回</text><text x="480" y="360" fill="#fff" font-size="14">你或同事看检查页后退回：点问题跳回对应输入框</text>
+<path d="M665 380 V405 H295 V250" stroke="#D7261E" stroke-width="4" fill="none" stroke-dasharray="8 6"/>
+</svg>

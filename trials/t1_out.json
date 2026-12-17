@@ -1,0 +1,204 @@
+{
+ "summary": {
+  "total": 39,
+  "pass": 39,
+  "negatives": 16
+ },
+ "res": [
+  {
+   "name": "promo 示例无必须改项",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "promo 页序以封面开头、以结束页结尾",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "promo 段落顺序 开场→背景→成果→归因→规划→答问",
+   "pass": true,
+   "detail": "open,context,results,results,results,attribution,plan,qa"
+  },
+  {
+   "name": "promo 每页都有讲述提示",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "promo Markdown 分页数 = 页数",
+   "pass": true,
+   "detail": "10"
+  },
+  {
+   "name": "promo Markdown 含 marp 头",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "promo 统计",
+   "pass": true,
+   "detail": "{\"pages\":10,\"errors\":0,\"warns\":0} warns="
+  },
+  {
+   "name": "review 示例无必须改项",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "review 页序以封面开头、以结束页结尾",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "review 段落顺序 开场→背景→成果→归因→规划→答问",
+   "pass": true,
+   "detail": "open,context,results,results,results,attribution,plan,qa"
+  },
+  {
+   "name": "review 每页都有讲述提示",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "review Markdown 分页数 = 页数",
+   "pass": true,
+   "detail": "10"
+  },
+  {
+   "name": "review Markdown 含 marp 头",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "review 统计",
+   "pass": true,
+   "detail": "{\"pages\":10,\"errors\":0,\"warns\":0} warns="
+  },
+  {
+   "name": "kickoff 示例无必须改项",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "kickoff 页序以封面开头、以结束页结尾",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "kickoff 段落顺序 开场→背景→成果→归因→规划→答问",
+   "pass": true,
+   "detail": "open,context,results,results,results,attribution,plan,qa"
+  },
+  {
+   "name": "kickoff 每页都有讲述提示",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "kickoff Markdown 分页数 = 页数",
+   "pass": true,
+   "detail": "10"
+  },
+  {
+   "name": "kickoff Markdown 含 marp 头",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "kickoff 统计",
+   "pass": true,
+   "detail": "{\"pages\":10,\"errors\":0,\"warns\":0} warns="
+  },
+  {
+   "name": "负样本：行业第一",
+   "pass": true,
+   "detail": "「行业第一」对外比较需要外部证据：删掉，或附上第三方来源"
+  },
+  {
+   "name": "负样本：100%",
+   "pass": true,
+   "detail": "「100%」绝对化数字很难成立：写实际统计口径和样本量 / 第 1 条只有结果，没有对比基线（之前是多少？）"
+  },
+  {
+   "name": "负样本：显著无数字",
+   "pass": true,
+   "detail": "「显著」没有数字支撑：换成具体数字"
+  },
+  {
+   "name": "负样本：显著有数字不报",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "负样本：成果无数字",
+   "pass": true,
+   "detail": "第 1 条成果没有数字"
+  },
+  {
+   "name": "负样本：成果无来源",
+   "pass": true,
+   "detail": "第 1 条没写证据来源（看板、报表、评审纪要……）"
+  },
+  {
+   "name": "负样本：成果无基线",
+   "pass": true,
+   "detail": "第 1 条只有结果，没有对比基线（之前是多少？）"
+  },
+  {
+   "name": "负样本：独立完成",
+   "pass": true,
+   "detail": "「独立完成」抹掉了协作方：写清你负责哪段，谁配合了"
+  },
+  {
+   "name": "负样本：归因只有自己",
+   "pass": true,
+   "detail": "归因里只有自己：补一条团队或外部因素，可信度更高"
+  },
+  {
+   "name": "负样本：规划无时间",
+   "pass": true,
+   "detail": "规划第 1 条没有时间点"
+  },
+  {
+   "name": "负样本：答问不足 3",
+   "pass": true,
+   "detail": "预判问题少于 3 个（现在 1 个）"
+  },
+  {
+   "name": "负样本：保证",
+   "pass": true,
+   "detail": "「保证」把计划说成了承诺：改成目标 + 前提条件"
+  },
+  {
+   "name": "负样本：实际 100% 仍报",
+   "pass": true,
+   "detail": "「100%」绝对化数字很难成立：写实际统计口径和样本量 / 第 1 条只有结果，没有对比基线（之前是多少？）"
+  },
+  {
+   "name": "负样本：目标 100% 不报",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "负样本：「下季度起」算时间",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "负样本：全空",
+   "pass": true,
+   "detail": "开场为空：先写一句话结论 / 成果为空：至少写 1 条带数字的成果 / 没有归因：评委分不清哪些是你做的 / 没有规划 / 预判问题少于 3 个（现在 0 个）"
+  },
+  {
+   "name": "正样本无说过头误报",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "未知场景报错",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}
