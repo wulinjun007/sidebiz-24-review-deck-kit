@@ -277,7 +277,7 @@
 | t6 改版后复测（本地） | 51/51 通过；30 张样例图加载；导出 .pptx 被 LibreOffice 打开 11 页；对外请求 0 个；axe critical 0 / serious 0；375px 溢出 0 px | trials/t6_redesign_out.json |
 | axe（改版后） | critical 0 / serious 0；手机 critical 0 / serious 0 | trials/t6_redesign_out.json |
 | t6 改版后复测（线上） | 51/51 通过；30 张样例图加载；导出 .pptx 被 LibreOffice 打开 11 页；对外请求 0 个；axe critical 0 / serious 0；375px 溢出 0 px | trials/t6_live_out.json |
-| 线上 HEAD | 63/63 HTTP 200（2026-12-17 10:36 上海时间） | trials/live_head.json |
+| 线上 HEAD | 80/80 HTTP 200（2026-12-18 00:40 上海时间） | trials/live_head.json |
 | PowerPoint / WPS / Keynote | 受限：未测 | — |
 | 真实成交 | 无数据 | — |
 
