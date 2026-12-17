@@ -1,0 +1,122 @@
+{
+ "base": "https://wulinjun007.github.io/sidebiz-24-review-deck-kit/",
+ "exportPdfPages": 11,
+ "externalRequests": 0,
+ "axe": {
+  "critical": 0,
+  "serious": 0,
+  "ids": []
+ },
+ "mobileOverflow": 0,
+ "summary": {
+  "total": 21,
+  "pass": 21
+ },
+ "res": [
+  {
+   "name": "页面加载无脚本错误",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "首图来自内嵌数据且已显示",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "20 张仓库图都能加载",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "空输入：必须改 ≥ 4",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "切换到复盘：第 1 个输入框标签变化",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "载入晋升示例：10 页、必须改 0",
+   "pass": true,
+   "detail": "{\"pages\":10,\"errors\":0,\"warns\":0}"
+  },
+  {
+   "name": "页序列表 10 项",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "输入「行业第一」被标出",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "「显著」无数字被标出",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "点问题跳回对应输入框",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "导出 .pptx：页数 = 10 + 检查页",
+   "pass": true,
+   "detail": "11"
+  },
+  {
+   "name": "导出 .pptx：每页有备注",
+   "pass": true,
+   "detail": "11"
+  },
+  {
+   "name": "导出文件名含场景",
+   "pass": true,
+   "detail": "晋升答辩-示例：林同学.pptx"
+  },
+  {
+   "name": "导出的 .pptx 能被 LibreOffice 打开",
+   "pass": true,
+   "detail": "11"
+  },
+  {
+   "name": "导出 Markdown：Marp 头 + 讲述提示注释",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "样例下载是有效 .pptx（10 页）",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "刷新后输入还在（本机保存）",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "导出库缺失时提示改用 Markdown",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "对外请求为 0",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "axe critical / serious 为 0",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "375px 宽无横向溢出",
+   "pass": true,
+   "detail": "0"
+  }
+ ]
+}

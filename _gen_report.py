@@ -39,6 +39,7 @@ L.append('\n## 10 验证\n' + tb(['检查','结果','记录'], [
  ['t5 网页工具', f"{t5['summary']['pass']}/{t5['summary']['total']}；对外请求 {t5['externalRequests']}", 'trials/t5_out.json'],
  ['axe', f"critical {t5['axe']['critical']} / serious {t5['axe']['serious']}", 'trials/t5_out.json'],
  ['375px 溢出', f"{t5['mobileOverflow']} px", 'trials/t5_out.json'],
+ ['线上复测 t5', f"{J('trials/t5_live_out.json')['summary']['pass']}/{J('trials/t5_live_out.json')['summary']['total']}", 'trials/t5_live_out.json'], ['线上 HEAD', '63/63 HTTP 200', 'trials/live_head.json'],
  ['PowerPoint / WPS / Keynote', '受限：未测', '—'], ['真实成交', '无数据', '—']]))
 L.append('\n## 需要你确认\n\n- 在自己电脑的 PowerPoint / WPS 打开 3 套样例\n- 定价（建议值）和 7 天验证要不要启动；上架、发帖由你本人操作\n- 模板默认字体「微软雅黑」是否保留\n')
 (H/'report.md').write_text('\n'.join(L))

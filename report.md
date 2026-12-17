@@ -270,6 +270,8 @@
 | t5 网页工具 | 21/21；对外请求 0 | trials/t5_out.json |
 | axe | critical 0 / serious 0 | trials/t5_out.json |
 | 375px 溢出 | 0 px | trials/t5_out.json |
+| 线上复测 t5 | 21/21 | trials/t5_live_out.json |
+| 线上 HEAD | 63/63 HTTP 200 | trials/live_head.json |
 | PowerPoint / WPS / Keynote | 受限：未测 | — |
 | 真实成交 | 无数据 | — |
 
