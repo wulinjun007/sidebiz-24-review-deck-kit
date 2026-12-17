@@ -1,0 +1,281 @@
+{
+ "base": "https://wulinjun007.github.io/sidebiz-24-review-deck-kit/",
+ "checked_at": "2026-12-17T16:31:22.414Z",
+ "exportPdfPages": 11,
+ "externalRequests": 0,
+ "axe": {
+  "critical": 0,
+  "serious": 0,
+  "moderate": 0,
+  "ids": []
+ },
+ "mobileOverflow": 0,
+ "mobileGeneratorOverflow": 0,
+ "mobileAxe": {
+  "critical": 0,
+  "serious": 0
+ },
+ "summary": {
+  "total": 51,
+  "pass": 51
+ },
+ "ok": true,
+ "summary_text": "51/51 通过；30 张样例图加载；导出 .pptx 被 LibreOffice 打开 11 页；对外请求 0 个；axe critical 0 / serious 0；375px 溢出 0 px",
+ "res": [
+  {
+   "name": "页面加载无脚本错误",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "页面标题包含方向 24",
+   "pass": true,
+   "detail": "方向 24｜晋升答辩 / 复盘 / 立项汇报：逻辑型 PPT 模板"
+  },
+  {
+   "name": "主导航 6 个入口 + GitHub",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "首屏标题与 3 个场景标签",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "首屏 bento 6 张样例图已加载",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "画廊 3 个场景各 10 页",
+   "pass": true,
+   "detail": "{\"promo\":{\"hidden\":false,\"n\":10},\"review\":{\"hidden\":false,\"n\":10},\"kickoff\":{\"hidden\":false,\"n\":10}}"
+  },
+  {
+   "name": "切换画廊标签会显示对应面板",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "30 张样例预览图全部加载",
+   "pass": true,
+   "detail": "{\"total\":30,\"loaded\":30}"
+  },
+  {
+   "name": "30 个预览图 URL 返回 200",
+   "pass": true,
+   "detail": "30"
+  },
+  {
+   "name": "故事线切到「成果」面板",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "故事线方向键切到「归因」",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "点击样例打开灯箱",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "灯箱显示第 4 页与讲述提示",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "灯箱方向键切页",
+   "pass": true,
+   "detail": "media/slides/promo-04.jpg -> media/slides/promo-05.jpg"
+  },
+  {
+   "name": "灯箱圆点跳到第 10 页",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "灯箱下载链接指向对应样例",
+   "pass": true,
+   "detail": "examples/%E6%A0%B7%E4%BE%8B-promo.pptx"
+  },
+  {
+   "name": "Esc 关闭灯箱并归还焦点",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "筛选「实测通过」显示 7 个",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "筛选「已排除」显示 6 个",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "筛选「全部」显示 20 个",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "仓库行可展开实测记录",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "空输入：必须改 ≥ 4",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "切换到复盘：第 1 个输入框标签变化",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "载入晋升示例：10 页、必须改 0、建议改 0",
+   "pass": true,
+   "detail": "{\"pages\":10,\"errors\":0,\"warns\":0}"
+  },
+  {
+   "name": "页序列表 10 项",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "统计区与页序联动",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "输入「行业第一」被标出",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "「显著」无数字被标出",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "计数随输入更新",
+   "pass": true,
+   "detail": "0/2"
+  },
+  {
+   "name": "点问题跳回对应输入框",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "导出 .pptx：页数 = 10 + 检查页",
+   "pass": true,
+   "detail": "11"
+  },
+  {
+   "name": "导出 .pptx：每页有备注",
+   "pass": true,
+   "detail": "11"
+  },
+  {
+   "name": "导出文件名含场景",
+   "pass": true,
+   "detail": "晋升答辩-示例：林同学.pptx"
+  },
+  {
+   "name": "导出的 .pptx 能被 LibreOffice 打开",
+   "pass": true,
+   "detail": "11"
+  },
+  {
+   "name": "导出 Markdown：Marp 头 + 讲述提示注释",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "样例下载 promo 是有效 .pptx（10 页）",
+   "pass": true,
+   "detail": "10"
+  },
+  {
+   "name": "样例下载 review 是有效 .pptx（10 页）",
+   "pass": true,
+   "detail": "10"
+  },
+  {
+   "name": "样例下载 kickoff 是有效 .pptx（10 页）",
+   "pass": true,
+   "detail": "10"
+  },
+  {
+   "name": "刷新后输入还在（本机保存）",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "导出库缺失时提示改用 Markdown",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "对外请求为 0",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "页面资源无 4xx/5xx",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "axe critical / serious 为 0",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "默认真实动效模式无脚本错误",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "入场动效会落到可见状态",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "375px 宽无横向溢出",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "name": "手机端导航单行且 6 个入口完整",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "手机端生成器载入示例后无横向溢出",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "name": "手机端灯箱可打开",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "手机端 axe critical / serious 为 0",
+   "pass": true,
+   "detail": "{\"critical\":0,\"serious\":0}"
+  },
+  {
+   "name": "手机端无脚本错误",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}

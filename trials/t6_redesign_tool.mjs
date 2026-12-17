@@ -49,6 +49,7 @@ ok('首屏标题与 3 个场景标签', (await p.textContent('h1')).replace(/\s+
 const pageH = await p.evaluate(() => document.documentElement.scrollHeight);
 for (let y = 0; y < pageH; y += 700) { await p.evaluate(yy => window.scrollTo(0, yy), y); await p.waitForTimeout(45); }
 await p.waitForTimeout(500);
+await p.waitForFunction(() => [...document.querySelectorAll('.hero-bento img')].every(i => i.complete && i.naturalWidth > 200), null, { timeout: 20000 }).catch(() => {});
 ok('首屏 bento 6 张样例图已加载', await p.$$eval('.hero-bento img', a => a.length === 6 && a.every(i => i.complete && i.naturalWidth > 200)));
 
 // 画廊：3 个场景各 10 页，30 张图全部可加载
@@ -56,8 +57,13 @@ await p.locator('.gallery-block').scrollIntoViewIfNeeded();
 await p.waitForTimeout(400);
 const galCounts = {};
 for (const k of ['promo', 'review', 'kickoff']) {
+  await p.locator('.gallery-block').scrollIntoViewIfNeeded();
   await p.click(`[data-gal-tab="${k}"]`);
-  await p.waitForTimeout(400);
+  await p.waitForFunction(kk => {
+    const panel = document.getElementById('gal-' + kk);
+    return [...panel.querySelectorAll('img')].every(i => i.complete && i.naturalWidth > 200);
+  }, k, { timeout: 20000 }).catch(() => {});
+  await p.waitForTimeout(200);
   const visible = await p.evaluate(kk => {
     const panel = document.getElementById('gal-' + kk);
     return { hidden: panel.hidden, n: panel.querySelectorAll('.gal-tile').length };
