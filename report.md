@@ -3,7 +3,7 @@
 在线页面：https://wulinjun007.github.io/sidebiz-24-review-deck-kit/  
 仓库：https://github.com/wulinjun007/sidebiz-24-review-deck-kit
 
-> 示例数据全部虚构；价格为建议值；判断标推断；时间均为上海时间（2026-12-17）。
+> 示例数据全部虚构；价格为建议值；判断标推断；时间均为上海时间（初始核验 2026-12-17）。
 
 **结论：**卖的是「每页讲什么、证据放哪」的结构，加一个会挑毛病的检查器；视觉只做包豪斯一套。值得做 7 天验证，但 29–59 元这个价位没有对应样本，要靠这 7 天验证（推断）。
 
@@ -29,7 +29,7 @@
 
 **怎么算做对了**
 - 同一份输入能导出可打开的 .pptx 和 Markdown（t2、t3、t5 验证）
-- 检查器能抓出 13 类负样本，且不对干净样本误报（t1）
+- 检查器 16 个负样本全部抓出，39 个用例全部通过（t1）
 - 7 天内拿到成功线或触发止损线，两条线都能数出来（④）
 
 
@@ -110,7 +110,7 @@
 - ⑤ 文件清单：3 套 .pptx、Markdown、说明
 
 - 不搬运他人模板：版式全部自绘，几何色块用基础形状
-- 字体与图片授权：只用系统字体名；AI 图只用于网页，不放进模板
+- 字体与图片授权：只用系统字体名；页面与模板都不放 AI 生图
 - 示例数据虚构：所有示例标「虚构」，不出现真实公司名和内部数据
 - 避开低价合集竞争：不做 100 套合集，卖结构和检查器
 
@@ -126,7 +126,7 @@
 
 ## 03 仓库（20 个，本次核验）
 
-评分：业务适配 40 / 本地远程协同 30 / 运行追踪恢复 20 / 维护许可 10。后 5 个仓库因 API 限流，用 git clone 取 commit，没取到 star。每个仓库的 SVG 在 diagrams/repo-NN.svg，三分支图在 media/branch.svg。
+评分：业务适配 40 / 本地远程协同 30 / 运行追踪恢复 20 / 维护许可 10。后 5 个仓库因 API 限流，用 git clone 取 commit，没取到 star。
 
 
 | # | 仓库 | 标签 | 总分 | 最新 commit（UTC 原值） | 许可 | star | 实测 / 说明 |
@@ -159,7 +159,7 @@
 
 
 **Top 3 实测要点：**
-- PptxGenJS：promo 10 页 / 备注 10；review 10 页 / 备注 10；kickoff 10 页 / 备注 10；网页导出文件 LibreOffice 打开 11 页。
+- PptxGenJS：promo 10 页 / 备注 10；review 10 页 / 备注 10；kickoff 10 页 / 备注 10。网页导出文件 LibreOffice 打开 11 页。
 - Marp CLI：图片型 pptx 文字 0 字（每页是图）；--pptx-editable 备注 0、康熙部首替换 36 个；HTML 备注保留。
 - python-pptx：promo 10 页 / 备注 10；review 10 页 / 备注 10；kickoff 10 页 / 备注 10。
 
@@ -180,13 +180,15 @@
 - 和 HMI 主线：立项汇报示例就是「座舱语音设置」，面试讲方案时可以套这套结构
 
 
-## 05 网站和工具
+## 05 网站和工具（改版）
 
-- 包豪斯原色：奶油底、黑粗线、红黄蓝色块、无衬线粗体
-- 结构生成器：场景 → 要点 → 页序 + 讲述提示 + 说过头 / 证据检查 → 导出 .pptx（浏览器端 PptxGenJS）/ Markdown（Marp 语法）；输入存在本机浏览器
-- 样例：examples/样例-*.pptx（python-pptx，可编辑，数据虚构）
-- AI 图（页面标「AI 生成」）：media/hero-ai.jpg、media/stage-ai.jpg、media/scale-ai.jpg（网页上用 assets-data-img.js 内嵌的压缩版）
-- 重建：./build.sh
+- 视觉：Apple Keynote 深色舞台 + bento 画廊；参考 appleslides.com 的深色 bento 展陈与「一页一个观点」；不使用 AI 插图。
+- 样例预览：30 张图片全部由 examples/样例-*.pptx 经 LibreOffice 渲染（中文预览以 Noto Sans CJK 代替微软雅黑），位于 media/slides/。
+- 交互：六段故事线标签页、样例画廊 + 原生 dialog 灯箱（方向键 / Esc / 圆点跳页 / 下载对应样例）、仓库筛选与可展开实测记录、生成器实时页序与检查结果。
+- 动效：Primer token 风格 —— 100 / 200 / 300ms 交互与 500ms 入场、ease-out、只看 transform / opacity、尊重 prefers-reduced-motion、所有交互可键盘操作。
+- 结构生成器：场景 → 要点 → 页序 + 讲述提示 + 说过头 / 证据检查 → 导出 .pptx（浏览器端 PptxGenJS）/ Markdown（Marp 语法）；输入存在本机浏览器。
+- 样例文件：examples/样例-*.pptx（python-pptx，可编辑，数据虚构）；旧的 base64 内嵌数据与 20 张仓库 SVG 已移除。
+- 构建：python3 _gen_site.py && python3 _gen_report.py；重新渲染预览图：./render_slides.sh（需 LibreOffice + pdftoppm）；测试：cd trials && npm i && node t1_core.mjs && node t6_redesign_tool.mjs。
 
 
 ## 06 100 倍放大（只分析）
@@ -215,14 +217,14 @@
 | 10 | 小红书风控 | 不打开、不抓取小红书 | 账号是你求职时也要用的 |
 | 11 | 售后时间失控 | 只答结构问题，7 天 | 副业不能挤占求职时间 |
 | 12 | 被当成代写 | 详情页写明不代写 | 职业形象 |
-| 13 | AI 图被误认为模板内容 | 页面标「AI 生成」；模板里不放 AI 图 | 作品集里的 AI 素材同样要标注 |
+| 13 | AI 图被误认为模板内容 | 页面与模板都不用 AI 图；样例图来自真实 .pptx 渲染 | 作品集里的 AI 素材同样要标注 |
 | 14 | 检查器被当成「保过」 | 不承诺通过率 | 面试表达同理：不说过头 |
 | 15 | PptxGenJS 停更 | 最新 commit 2025-06（本次核验）；python-pptx 作为备份 | 依赖选型要有备份 |
 | 16 | python-pptx 更新慢 | 最新 commit 2024-08（本次核验）；功能够用 | 同上 |
 | 17 | 浏览器不支持下载 | 有 Markdown 复制作为退路；超时 8 秒提示 | 车机上同样要设计失败退路 |
 | 18 | 页数建议被当成规则 | 页数提示标建议值 | — |
 | 19 | 挤占求职时间 | 止损线写死；模板本身就是你讲方案的工具 | 主线优先 |
-| 20 | 推断写成事实 | 价格标建议值、判断标推断；5 轮迭代查这一项 | 答辩材料同样要分清事实和推断 |
+| 20 | 推断写成事实 | 价格标建议值、判断标推断；6 轮迭代查这一项 | 答辩材料同样要分清事实和推断 |
 
 
 ## 08 思维模型
@@ -240,7 +242,7 @@
 - **单一事实来源**：网页、Node、python-pptx 共用一份 deck-core
 - **最小权限**：纯静态页；填的内容只存在你的浏览器里
 - **防御性设计**：超时 8 秒提示改用 Markdown
-- **负样本先行**：t1 有 13 个负样本
+- **负样本先行**：t1 有 16 个负样本，39 个用例全部通过
 - **帕累托**：先做成果页，它被追问最多（推断）
 - **二阶效应**：Marp 导出图片型 pptx：好看，但买家改不了字
 - **可逆决策**：上架由你决定，随时下架
@@ -258,6 +260,7 @@
 - R3 幻灯片上画出来的和设计稿对不上：LibreOffice 渲染后，晋升样例第 4 页的大数字「从 94 秒到 61 秒（可用性测试 12 人）」折成两行，压到下面的说明；python-pptx 版的色块带默认阴影（形状引用主题效果），包豪斯平面色块变成了立体按钮。 → 大数字按字数缩字号（≤12 字 40 号，≤18 字 30 号，更长 24 号），PptxGenJS 和 python-pptx 两边同改；python-pptx 形状关掉阴影。用 iterations/r3_measure.py 从 PDF 里逐页查。（大数字折行 2/18 → 0/18；带阴影的形状 36 → 0）
 - R4 说大话检查：页面 4 处写「不联网」：页面本身要从 GitHub Pages 下载，t5 测的只是填的内容没有发到别处；100 倍分析写「低端手机生成 10 页没问题」，手机根本没测；仓库段写两个出口的备注「完全一致」，逐字比较发现 30 页全部不同（PptxGenJS 版缺「讲述提示：」前缀）；PptxGenJS 卡片还写着「10 页」，实际有问题时是 10 页 + 1 页检查页。 → 「不联网」改成「填的内容不上传（t5：对外请求 0 个）」；手机一句改成「桌面 Chromium 测过，手机和 50 页以上没测」；PptxGenJS 备注补上前缀，用 iterations/r4_notes.py 逐页比；卡片改成「10 页 + 1 页检查页」。（「不联网」4 → 0；未测却写成测过的句子 1 → 0；备注不一致 30/30 → 0/30）
 - R5 按买家的眼光用一遍：载入晋升示例，检查器自己报「第 3 条没有对比基线」；载入立项示例报「20 分钟建议 12–21 页，现在 10 页」：页数规则把答问时间也算进讲述时间，10 页的立项汇报其实正常。手机上顶部导航折成两行，占 97px。 → 晋升示例第 3 条补基线「从 1 个（本组）到 3 个小组」；页数规则改成约 1/3 时间留给答问，封面、结束、答问 3 页不计入；手机导航改成一行横向滑动。（3 个示例的警告合计 2 → 0；手机导航高度 97px → 50px；t1 39/39）
+- R6 改版：换成 Apple Keynote 深色舞台 + 真实样例页：旧版用包豪斯粗线框和 AI 插图（hero / stage / scale），页面像一份内部报告；样例 .pptx 只内嵌成 base64，看不到真实幻灯片；新加的标签页和灯箱也没有做过无障碍检查。 → 整站改为深色 Keynote 舞台 + bento 画廊：30 张样例预览全部由真实 .pptx 经 LibreOffice 渲染；新增六段故事线标签页、图片灯箱、仓库筛选和可展开实测记录；动效按 Primer token（100 / 200 / 300 / 500ms、ease-out、prefers-reduced-motion）重写；生成器保留原 ID 与导出逻辑。（AI 插图 3 → 0；真实样例预览 4 → 30；axe serious 3 → 0（手机 4 → 0）；375px 溢出 0 px；对外请求 0 个）
 
 
 ## 10 验证
@@ -267,17 +270,19 @@
 | t2 PptxGenJS | 全部通过 | trials/t2_out.json |
 | t3 python-pptx | promo 10/10；review 10/10；kickoff 10/10 | trials/t3_out.json |
 | t4 Marp 读回 | 见上 | trials/t4_out.json |
-| t5 网页工具 | 21/21；对外请求 0 | trials/t5_out.json |
-| axe | critical 0 / serious 0 | trials/t5_out.json |
-| 375px 溢出 | 0 px | trials/t5_out.json |
-| 线上复测 t5 | 21/21 | trials/t5_live_out.json |
-| 线上 HEAD | 63/63 HTTP 200 | trials/live_head.json |
+| t5 网页工具（改版前基线） | 21/21；对外请求 0 | trials/t5_out.json |
+| axe（改版前） | critical 0 / serious 0 | trials/t5_out.json |
+| 375px 溢出（改版前） | 0 px | trials/t5_out.json |
+| 线上复测 t5（改版前） | 21/21 | trials/t5_live_out.json |
+| t6 改版后复测（本地） | 51/51 通过；30 张样例图加载；导出 .pptx 被 LibreOffice 打开 11 页；对外请求 0 个；axe critical 0 / serious 0；375px 溢出 0 px | trials/t6_redesign_out.json |
+| axe（改版后） | critical 0 / serious 0；手机 critical 0 / serious 0 | trials/t6_redesign_out.json |
+| 线上 HEAD | 63/63 HTTP 200（2026-12-17 10:36 上海时间） | trials/live_head.json |
 | PowerPoint / WPS / Keynote | 受限：未测 | — |
 | 真实成交 | 无数据 | — |
 
 
 ## 需要你确认
 
-- 在自己电脑的 PowerPoint / WPS 打开 3 套样例
+- 在自己电脑的 PowerPoint / WPS 打开 3 套样例（examples/样例-promo.pptx、样例-review.pptx、样例-kickoff.pptx）
 - 定价（建议值）和 7 天验证要不要启动；上架、发帖由你本人操作
 - 模板默认字体「微软雅黑」是否保留
