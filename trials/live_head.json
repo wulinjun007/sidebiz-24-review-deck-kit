@@ -1,7 +1,7 @@
 {
- "checked_at": "2026-12-17 10:36 上海时间",
+ "checked_at": "2026-12-18 00:40 上海时间",
  "base": "https://wulinjun007.github.io/sidebiz-24-review-deck-kit/",
- "files": 63,
- "http200": 63,
- "method": "curl -I，每秒不超过 4 个"
+ "files": 80,
+ "http200": 80,
+ "method": "curl -I，失败自动重试最多 2 次，约每秒 2–3 个"
 }
