@@ -1,4 +1,4 @@
-/* 方向 24 结构生成器：只在本机浏览器运行，不联网 */
+/* 方向 24 结构生成器：只在本机浏览器运行，填的内容不上传 */
 (function () {
   'use strict';
   var C = window.DeckCore, KEY = 'd24-deck-v1';
@@ -8,10 +8,12 @@
   var fields = $('#g-fields'), pagesEl = $('#g-pages'), issuesEl = $('#g-issues'), statusEl = $('#g-status');
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
   function renderFields() {
     var sc = C.SCENES[state.scene];
     fields.innerHTML = C.SEC_ORDER.map(function (k, i) {
-      return '<div class="g-field sec-' + k + '"><label for="g-' + k + '"><b>' + (i + 1) + '</b> ' + esc(sc.sec[k].title) + '</label>' +
+      return '<div class="g-field sec-' + k + '"><label for="g-' + k + '"><b>' + pad(i + 1) + '</b>' + esc(sc.sec[k].title) + '</label>' +
         '<p class="g-hint" id="g-' + k + '-hint">' + esc(sc.sec[k].hint) + '</p>' +
         '<textarea id="g-' + k + '" data-sec="' + k + '" rows="' + (k === 'results' || k === 'qa' ? 4 : 3) + '" aria-describedby="g-' + k + '-hint">' + esc(state.inputs[k] || '') + '</textarea></div>';
     }).join('');
@@ -20,27 +22,41 @@
     document.querySelectorAll('input[name=g-scene]').forEach(function (r) { r.checked = r.value === state.scene; });
     $('#g-name').value = state.name || ''; $('#g-minutes').value = state.minutes || '';
   }
+
   var deck = null;
+  function setStat(id, box, n, active) {
+    var el = $(id); if (el) el.textContent = String(n);
+    if (box) box.classList.toggle('has', active && n > 0);
+  }
+
   function update() {
     deck = C.buildDeck(state.scene, state.inputs, { name: state.name, minutes: state.minutes });
     pagesEl.innerHTML = deck.pages.map(function (p) {
-      return '<li class="pg sec-' + p.sec + '"><span class="pg-no">' + p.no + '</span><div><b>' + esc(p.title) + '</b>' +
+      return '<li class="pg sec-' + p.sec + '"><span class="pg-no">' + pad(p.no) + '</span><div class="pg-main"><b>' + esc(p.title) + '</b>' +
         (p.bullets.length ? '<span class="pg-b">' + esc(p.bullets.filter(Boolean).slice(0, 2).join(' ／ ')) + '</span>' : '') +
         '<span class="pg-n">讲述提示：' + esc(p.notes) + '</span></div></li>';
     }).join('');
     var e = deck.stats.errors, w = deck.stats.warns;
     $('#g-count').textContent = deck.pages.length + ' 页 · 必须改 ' + e + ' · 建议改 ' + w;
+    setStat('#gs-pages', null, deck.pages.length, false);
+    setStat('#gs-errors', document.querySelector('.gstat-err'), e, true);
+    setStat('#gs-warns', document.querySelector('.gstat-warn'), w, true);
     issuesEl.innerHTML = deck.issues.length ? deck.issues.map(function (x) {
-      return '<li class="iss ' + x.level + '"><button type="button" data-sec="' + x.sec + '">' + (x.level === 'error' ? '必须改' : '建议改') + '</button> ' + esc(x.msg) + '</li>';
+      return '<li class="iss ' + x.level + '"><button type="button" data-sec="' + x.sec + '">' + (x.level === 'error' ? '必须改' : '建议改') + '</button><span>' + esc(x.msg) + '</span></li>';
     }).join('') : '<li class="iss ok">没有发现问题。检查只覆盖词表和证据规则，仍需你自己读一遍。</li>';
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (err) {}
   }
+
   var t = 0;
   fields.addEventListener('input', function (ev) { var s = ev.target.dataset.sec; if (!s) return; state.inputs[s] = ev.target.value; clearTimeout(t); t = setTimeout(update, 150); });
   $('#g-name').addEventListener('input', function (ev) { state.name = ev.target.value; update(); });
   $('#g-minutes').addEventListener('input', function (ev) { state.minutes = ev.target.value; update(); });
   document.querySelectorAll('input[name=g-scene]').forEach(function (r) { r.addEventListener('change', function () { state.scene = r.value; renderFields(); update(); }); });
-  issuesEl.addEventListener('click', function (ev) { var s = ev.target.dataset && ev.target.dataset.sec; var el = s && document.getElementById('g-' + s); if (el) el.focus(); });
+  issuesEl.addEventListener('click', function (ev) {
+    var btn = ev.target.closest ? ev.target.closest('button[data-sec]') : null;
+    var s = btn && btn.dataset.sec; var el = s && document.getElementById('g-' + s);
+    if (el && el.focus) { el.focus(); el.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+  });
   $('#g-example').addEventListener('click', function () { var ex = C.EXAMPLES[state.scene]; state.inputs = Object.assign({}, ex.inputs); state.name = ex.name; state.minutes = String(ex.minutes); renderFields(); update(); say('已载入示例（数据虚构）。'); });
   $('#g-clear').addEventListener('click', function () { state.inputs = {}; state.name = ''; state.minutes = ''; renderFields(); update(); say('已清空。'); });
   function say(s) { statusEl.textContent = s; }
@@ -59,14 +75,7 @@
     var md = C.toMarkdown(deck);
     (navigator.clipboard ? navigator.clipboard.writeText(md) : Promise.reject()).then(function () { say('Markdown 已复制。'); }, function () { var ta = $('#g-mdbox'); ta.hidden = false; ta.value = md; ta.select(); say('浏览器不让写剪贴板：已在下方文本框选中，按 Ctrl+C。'); });
   });
-  document.querySelectorAll('[data-sample]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var k = b.dataset.sample, b64 = window.SAMPLES && window.SAMPLES[k]; if (!b64) return;
-      var bin = atob(b64), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
-      download(new Blob([u], { type: 'application/vnd.openxmlformats-officedocument.presentationml.presentation' }), '样例-' + C.SCENES[k].name + '.pptx');
-    });
-  });
-  document.querySelectorAll('img[data-img]').forEach(function (im) { var s = window.IMG && window.IMG[im.dataset.img]; if (s) im.src = s; });
+
   renderFields(); update();
   window.__d24 = { get deck() { return deck; } };
 })();
